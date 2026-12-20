@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chetak Kumar Majhi | Entry-level Data Analyst</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Portfolio of Chetak Kumar Majhi, entry-level data analyst skilled in Python, SQL Server and Power BI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f1f6f6; --card:#ffffff; --ink:#14232b; --muted:#5f7078; --line:#d8e3e4;
+  --teal:#2f8f93; --teal-d:#1f6a6e; --peach:#f8d5b8; --sky:#bfe3ea;
+  --display:'Space Grotesk','Helvetica Neue',Arial,sans-serif; --body:'Manrope','Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:400;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+section{padding:64px 0}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;letter-spacing:-.03em;margin-bottom:40px;color:var(--ink)}
+
+/* nav: floating pills */
+.bar{position:fixed;top:14px;left:0;right:0;z-index:20;display:flex;justify-content:center;pointer-events:none}
+.pill{pointer-events:auto;background:#fff;border:2px solid var(--ink);border-radius:999px;box-shadow:0 4px 0 var(--ink)}
+.bar .logo{position:absolute;left:18px;top:0;padding:8px 20px;font-family:var(--display);font-weight:700}
+.bar ul{display:flex;gap:6px;list-style:none;padding:6px;font-size:.92rem;font-weight:600}
+.bar ul a{display:block;padding:6px 16px;border-radius:999px;transition:background .2s}
+.bar ul a:hover{background:var(--sky)}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:130px 0 80px}
+.glow{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(480px circle at var(--mx,72%) var(--my,45%),rgba(248,213,184,.75),transparent 65%),
+             radial-gradient(640px circle at 12% 90%,rgba(191,227,234,.8),transparent 65%)}
+.float{position:absolute;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;color:#8ea0a7;opacity:.75;pointer-events:none;animation:bob 7s ease-in-out infinite alternate}
+.float:nth-of-type(odd){animation-duration:9s}
+@keyframes bob{to{transform:translateY(-10px)}}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2.8rem,7.5vw,6.2rem);line-height:1;letter-spacing:-.04em;color:var(--ink)}
+.hero h1 span{color:#8a9aa1}
+.hero .role{margin-top:26px;font-size:clamp(1.05rem,2vw,1.3rem);color:var(--teal-d);font-weight:600}
+.hero p.lead{max-width:540px;margin-top:14px;color:var(--muted)}
+.cta{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.btn{padding:13px 28px;border-radius:999px;font-weight:600;font-size:.95rem;border:2px solid var(--ink);transition:transform .15s,box-shadow .15s,background .2s}
+.btn.fill{background:var(--teal);color:#fff;box-shadow:0 4px 0 var(--ink)}
+.btn.fill:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.btn.ghost{background:#fff;box-shadow:0 4px 0 var(--ink)}
+.btn.ghost:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.hero .in{opacity:0;transform:translateY(22px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .in:nth-child(2){animation-delay:.12s}.hero .in:nth-child(3){animation-delay:.24s}.hero .in:nth-child(4){animation-delay:.36s}.hero .photo.in{animation-delay:.25s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+.avail{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:.92rem;font-weight:600;color:var(--teal-d)}
+.avail .dot{width:10px;height:10px;border-radius:50%;background:#3fb37f;box-shadow:0 0 0 4px rgba(63,179,127,.2);flex:none}
+.repo{margin-top:16px}
+.repo a{font-weight:600;color:var(--teal-d);border-bottom:2px solid var(--sky);padding-bottom:1px}
+.repo a:hover{border-color:var(--teal)}
+
+/* hero photo */
+.hero-grid{display:grid;grid-template-columns:1.3fr .8fr;gap:50px;align-items:center}
+.photo{position:relative;width:100%;max-width:370px;aspect-ratio:4/5;justify-self:end}
+.photo .frame{position:relative;width:100%;height:100%;border:2px solid var(--ink);border-radius:30px;overflow:hidden;background:linear-gradient(160deg,#fff,var(--sky));box-shadow:0 8px 0 var(--ink);display:grid;place-items:center}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo .ph{text-align:center;color:var(--muted);font-size:.9rem;padding:20px}
+.photo .ph b{display:block;font-family:var(--display);font-size:4rem;line-height:1;margin-bottom:8px;color:var(--teal-d)}
+.bubble{position:absolute;left:-34px;bottom:34px;padding:8px 18px;font-family:var(--display);font-weight:700;transform:rotate(-4deg)}
+
+/* about */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:start}
+.about p{color:var(--muted);margin-bottom:18px;max-width:62ch}
+.facts{border-left:2px solid var(--line);padding-left:32px}
+.facts div{margin-bottom:22px}
+.facts b{display:block;font-family:var(--display);font-size:1.9rem;font-weight:700;color:var(--teal-d);line-height:1.1}
+.facts span{color:var(--muted);font-size:.9rem}
+
+/* skills: cards fill the row, no empty block */
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 22px}
+.skill h3{font-family:var(--display);font-size:1.05rem;margin-bottom:12px;color:var(--teal-d)}
+.skill li{list-style:none;color:var(--muted);font-size:.95rem;padding:3px 0}
+
+.skill .used{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:.8rem;color:var(--steel,#8a9aa1)}
+.also{margin-top:22px;color:var(--muted);font-size:.95rem}
+
+/* projects */
+.proj{border-top:1px solid var(--line)}
+.proj:last-child{border-bottom:1px solid var(--line)}
+.proj button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:28px 4px;transition:padding .3s}
+.proj button:focus-visible{outline:2px solid var(--teal)}
+.proj h3{font-family:var(--display);font-weight:600;font-size:clamp(1.25rem,2.8vw,1.9rem);letter-spacing:-.02em;color:var(--muted);transition:color .3s}
+.proj button:hover h3,.proj.open h3{color:var(--ink)}
+.proj button:hover{padding-left:16px}
+.tag{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.plus{width:34px;height:34px;border:2px solid var(--ink);border-radius:50%;position:relative;flex:none;background:#fff;transition:transform .3s,background .3s}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--ink);transform:translate(-50%,-50%)}
+.plus::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s}
+.proj.open .plus{background:var(--teal);transform:rotate(180deg)}
+.proj.open .plus::before,.proj.open .plus::after{background:#fff}
+.proj.open .plus::after{transform:translate(-50%,-50%) rotate(0)}
+.detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.proj.open .detail{grid-template-rows:1fr}
+.detail > div{overflow:hidden}
+.detail .inner{padding:0 4px 32px;max-width:720px;color:var(--muted)}
+.detail ul{margin:12px 0 18px 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:.8rem;padding:5px 14px;border-radius:999px;border:1px solid var(--line);color:var(--teal-d);background:#fff;font-weight:600}
+
+/* education + contact */
+.edu{padding:34px;border:1px solid var(--line);border-radius:24px;background:var(--card);max-width:720px}
+.edu h3{font-family:var(--display);font-size:1.5rem;margin-bottom:6px}
+.edu p{color:var(--muted)}
+.contact{text-align:center;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;left:50%;bottom:-45%;width:90vw;height:60vw;max-width:900px;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(248,213,184,.9),transparent);filter:blur(20px)}
+.contact .wrap{position:relative}
+.contact h2{font-size:clamp(2.2rem,6vw,4.4rem)}
+.contact p{color:var(--muted);max-width:520px;margin:0 auto 34px}
+.links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+footer{text-align:center;color:#8a9aa1;font-size:.85rem;padding:36px 0}
+
+@media(max-width:860px){.float{display:none}}
+@media(max-width:760px){
+  .bar ul{display:none}
+  .bar .logo{left:14px}
+  section{padding:48px 0}
+  .about{grid-template-columns:1fr;gap:36px}
+  .facts{border-left:0;border-top:2px solid var(--line);padding:28px 0 0}
+  .tag{display:none}
+  .hero-grid{grid-template-columns:1fr}
+  .photo{justify-self:start;max-width:260px;order:-1}
+  .bubble{left:auto;right:-10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .hero .in{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="bar">
+  <a class="logo pill" href="#top" aria-label="Home">CM</a>
+  <ul class="pill">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="glow" id="glow"></div>
+  <span class="float" style="left:4%;top:24%">df.describe()</span>
+  <span class="float" style="left:44%;top:14%">p &lt; 0.05</span>
+  <span class="float" style="left:6%;bottom:12%">SELECT insights</span>
+  <span class="float" style="left:48%;bottom:9%">NPS 72</span>
+  <span class="float" style="right:3%;top:20%">+12%</span>
+  <span class="float" style="right:6%;bottom:10%">cohort</span>
+  <div class="wrap hero-grid">
+   <div>
+    <h1 class="in">Chetak<br><span>Kumar Majhi</span></h1>
+    <div class="role in">Entry-level Data Analyst</div>
+    <p class="lead in">I turn raw data into clear insights, using Python, SQL Server and Power BI to find patterns that help businesses decide better.</p>
+    <p class="avail in"><span class="dot"></span>Open to full-time roles · Odisha, India · Open to relocation and remote</p>
+    <div class="cta in">
+      <a class="btn fill" href="#projects">View my projects</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+   </div>
+   <div class="photo in">
+     <div class="frame">
+       <div class="ph"><b>CM</b>Add your photo at<br>images/photo.jpeg</div>
+       <img src="./images/photo.jpeg" alt="Portrait of Chetak Kumar Majhi" onerror="this.remove()">
+     </div>
+     <div class="bubble pill">Hi, I'm Chetak</div>
+   </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <h2>Data with a point of view</h2>
+    <div class="about">
+      <div>
+        <p>I'm a 2026 B.Tech graduate in Computer Science and Engineering (AI &amp; ML) from Sambalpur University Institute of Information Technology (SUIIT), looking for my first full-time role in data analytics.</p>
+        <p>I work with Python, SQL Server and Power BI. In my projects I've built SQL pipelines for 280K Airbnb listings, cleaned and validated bank customer data to find who is likely to leave, and turned results into dashboards that answer clear business questions.</p>
+        <p>I'm looking for roles as a Data Analyst, Junior Data Analyst, Business Intelligence Analyst or Business Analyst.</p>
+      </div>
+      <div class="facts">
+        <div><b>6</b><span>independent analytics projects</span></div>
+        <div><b>280K+</b><span>Airbnb listings analyzed</span></div>
+        <div><b>5.4M</b><span>review records processed</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Toolkit</h2>
+    <div class="skill-grid">
+      <div class="skill"><h3>SQL &amp; databases</h3><ul><li>SQL Server</li><li>CTEs</li><li>Window functions</li><li>Views</li><li>Data validation</li><li>MySQL (practice on LeetCode)</li></ul><p class="used">Used in: Airbnb, Churn, Video Games, Olympics, A/B Test</p></div>
+      <div class="skill"><h3>Python for analysis</h3><ul><li>Pandas</li><li>NumPy</li><li>Matplotlib</li><li>Seaborn</li><li>scikit-learn</li><li>Jupyter Notebook</li></ul><p class="used">Used in: all six projects</p></div>
+      <div class="skill"><h3>Statistics &amp; ML</h3><ul><li>Exploratory analysis</li><li>Hypothesis testing</li><li>A/B testing</li><li>Correlation analysis</li><li>Outlier detection</li><li>K-Means clustering</li></ul><p class="used">Used in: A/B Test, Airbnb, Food Nutrition</p></div>
+      <div class="skill"><h3>BI &amp; dashboards</h3><ul><li>Power BI</li><li>DAX</li><li>Power Query</li><li>Data modeling</li><li>KPI design</li><li>Interactive dashboards</li></ul><p class="used">Used in: all six projects</p></div>
+    </div>
+    <p class="also">Also familiar with Git and GitHub, and basic Microsoft Excel.</p>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Selected work</h2>
+
+    <div class="proj open">
+      <button aria-expanded="true"><h3>Airbnb Listing Segmentation and Pricing Analysis</h3><span class="tag">Python · SQL Server · Power BI</span><i class="plus"></i></button>
+      <div class="detail"><div><div class="inner">
+        <p>Analyzed about 280K Airbnb listings and 5.4M reviews across 10 cities to compare prices and group listings into segments.</p>
+        <ul><li>Built a seven-script SQL Server pipeline for import, quality checks, USD price normalization, analytical views and dashboard views.</li><li>Created a city-relative price feature and excluded listings above each city's 99th percentile price, so extreme prices did not dominate the clusters.</li><li>Applied K-Means clustering (six segments, silhouette score about 0.31) on eight engineered features after log transforms and scaling.</li><li>Profiled the segments to find groups such as Premium Large Properties (about 3.8 times the city median price, 7 guests) and Professional Hosts (median 66 listings per host).</li>
+                <li>Built an interactive Power BI dashboard with a city filter and segment comparisons.</li></ul>
+        <div class="chips"><span>Python</span><span>Pandas</span><span>SQL Server</span><span>Power BI</span><span>K-Means</span></div>
+        <p class="repo"><a href="https://github.com/Chetak963/airbnb-listing-segmentation-pricing-analysis" target="_blank" rel="noopener">View project on GitHub</a></p>
+      </div></div></div>
+    </div>
+
+    <div class="proj">
+      <button aria-expanded="false"><h3>Bank Customer Churn Analysis</h3><span class="tag">Python · SQL Server · Power BI</span><i class="plus"></i></button>
+      <div class="detail"><div><div class="inner">
+        <p>End-to-end analysis of 10,000 bank customers to find which segments are most likely to leave.</p>
+        <ul><li>Cleaned and merged customer and account data, fixed invalid salaries, and corrected 4,992 wrong credit card values by validating against a reference dataset.</li><li>Wrote 13 SQL Server queries using CASE and GROUP BY to measure churn by geography, age, gender, activity, balance and more.</li><li>Found an overall churn rate of 20.37%, with Germany highest at 32.44% and customers aged 46–55 at 50.57%.</li><li>Showed inactive members churn almost twice as often as active ones (26.85% vs 14.27%), and women more than men (25.07% vs 16.46%).</li><li>Built an interactive Power BI dashboard with KPIs and slicers.</li></ul>
+        <div class="chips"><span>Python</span><span>Pandas</span><span>SQL Server</span><span>Power BI</span></div>
+        <p class="repo"><a href="https://github.com/Chetak963/bank-customer-churn-analysis" target="_blank" rel="noopener">View project on GitHub</a></p>
+      </div></div></div>
+    </div>
+
+    <div class="proj">
+      <button aria-expanded="false"><h3>Toy Store Landing Page A/B Test</h3><span class="tag">Python · SQL Server · Power BI</span><i class="plus"></i></button>
+      <div class="detail"><div><div class="inner">
+        <p>Analyzed a landing page A/B test for a toy e-commerce store, comparing the original home page with a new page, lander-1, using bounce rate.</p>
+        <ul><li>Used SQL Server window functions to find each session's landing page and calculate bounce rates.</li><li>Compared like with like by limiting the test to paid Google non-brand traffic during the period when both pages were live (about 2,300 sessions per page).</li><li>Ran a two-proportion z-test in Python: lander-1 cut bounce rate from 58.6% to 53.0% (z = 3.89, p &lt; 0.001).</li><li>Recommended adopting lander-1 and presented the results in a Power BI dashboard.</li></ul>
+        <div class="chips"><span>Python</span><span>Pandas</span><span>SQL Server</span><span>Power BI</span><span>A/B Testing</span><span>Hypothesis Testing</span></div>
+        <p class="repo"><a href="https://github.com/Chetak963/toy-store-landing-page-ab-test" target="_blank" rel="noopener">View project on GitHub</a></p>
+      </div></div></div>
+    </div>
+
+    <div class="proj">
+      <button aria-expanded="false"><h3>Summer Olympics Performance Analysis</h3><span class="tag">Python · SQL Server · Power BI</span><i class="plus"></i></button>
+      <div class="detail"><div><div class="inner">
+        <p>Analyzed Summer Olympic medal results from 1976 to 2008 across 127 countries, sports and years.</p>
+        <ul><li>Cleaned the data in Python and loaded about 15.3K athlete-level medal records into SQL Server.</li><li>Wrote six SQL scripts covering validation, medals, countries, sports and trends, using CTEs, LAG(), RANK() and views that feed the dashboard.</li><li>Separated 15.3K athlete-level records from about 7,100 medals actually awarded, which changes the rankings (Australia is 3rd by records but 7th by medals; Athletics, not Aquatics, leads by medals).</li>
+                <li>Found the United States leads with 874 medals, and medals awarded grew 56% from 1976 to 2008.</li><li>Showed women's events rising from 24% of medals awarded in 1976 to 41% in 2008.</li><li>Built an interactive Power BI dashboard with year and country slicers.</li></ul>
+        <div class="chips"><span>Python</span><span>Pandas</span><span>SQL Server</span><span>Power BI</span></div>
+        <p class="repo"><a href="https://github.com/Chetak963/summer-olympics-performance-analysis" target="_blank" rel="noopener">View project on GitHub</a></p>
+      </div></div></div>
+    </div>
+
+    <div class="proj">
+      <button aria-expanded="false"><h3>Video Game Sales Analysis</h3><span class="tag">Python · SQL Server · Power BI</span><i class="plus"></i></button>
+      <div class="detail"><div><div class="inner">
+        <p>End-to-end analysis of global video game sales across genres, platforms, publishers and regions.</p>
+        <ul><li>Cleaned the VGChartz 2024 dataset (64K records) into 18.9K game-platform records with reported sales, checking duplicates, missing values, outliers and total vs regional sales.</li><li>Wrote 14 SQL Server queries using CTEs and ROW_NUMBER() window functions, such as the top genre per platform and the leading platform each year.</li><li>Found Sports, Action and Shooter lead in sales (Sports about 1.19B units), PS2 is the top platform, and sales peaked in 2008.</li><li>Showed that North America drives about half of sales, while Role-Playing leads in Japan.</li><li>Built a 3-page interactive Power BI dashboard.</li></ul>
+        <div class="chips"><span>Python</span><span>Pandas</span><span>SQL Server</span><span>Power BI</span></div>
+        <p class="repo"><a href="https://github.com/Chetak963/Video-Game-Sales-Analysis" target="_blank" rel="noopener">View project on GitHub</a></p>
+      </div></div></div>
+    </div>
+
+    <div class="proj">
+      <button aria-expanded="false"><h3>Food Nutrition Analysis</h3><span class="tag">Python · Power BI</span><i class="plus"></i></button>
+      <div class="detail"><div><div class="inner">
+        <p>Explored the nutritional makeup of 2,395 food items across 35 nutrients, from calories and macros to vitamins and minerals.</p>
+        <ul><li>Checked data quality (no missing or duplicate records) and summarized each nutrient with descriptive statistics, skewness and IQR outlier detection.</li><li>Found calories are highly skewed (mean 224 vs median 117), with 208 high-calorie outliers.</li><li>Showed calories track fat (r = 0.90) and protein (r = 0.75) far more than carbohydrates (r = 0.30), while fat and sugar are unrelated (r = 0.02).</li><li>Checked that calories match macronutrients (90.6% of foods within 25%), flagged 128 inconsistent records, and ranked foods by serving-independent ratios such as protein share of energy and fiber per 100 kcal.</li><li>Built a Power BI dashboard with averages, top-10 rankings and a food slicer.</li></ul>
+        <div class="chips"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span><span>Power BI</span></div>
+        <p class="repo"><a href="https://github.com/Chetak963/food-nutrition-analysis" target="_blank" rel="noopener">View project on GitHub</a></p>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="edu">
+      <h3>Bachelor of Technology (B.Tech)</h3>
+      <p>Computer Science and Engineering, Artificial Intelligence &amp; Machine Learning</p>
+      <p>Sambalpur University Institute of Information Technology (SUIIT), graduating 2026</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's turn data into insight</h2>
+    <p>I'm open to entry-level opportunities in Data Analytics and Business Intelligence, on-site, remote or relocating.</p>
+    <div class="links">
+      <a class="btn fill" href="mailto:chetakmajhi07@gmail.com">chetakmajhi07@gmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/chetak-majhi/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/Chetak963" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Chetak Kumar Majhi</footer>
+
+<script>
+// Ember glow follows the cursor in the hero
+const hero = document.querySelector('.hero'), glow = document.getElementById('glow');
+hero.addEventListener('pointermove', e => {
+  const r = hero.getBoundingClientRect();
+  glow.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+  glow.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+});
+
+// Project accordion
+document.querySelectorAll('.proj button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const open = item.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+});
+</script>
+</body>
+</html>
